@@ -1,0 +1,38 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Agent {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  role      String
+  status    String   @default("available")
+  missions  Mission[]
+}
+
+model Mission {
+  id                Int      @id @default(autoincrement())
+  title             String
+  location          String
+  
+  // VERIFIE QUE CES 2 LIGNES SONT LA :
+  latitude          Float?
+  longitude         Float?
+  
+  date              DateTime
+  endDate           DateTime?
+  shiftType         String    @default("Jour")
+  duration          Float     @default(8.25)
+  description       String?
+  clientName        String?   @default("Interne")
+  liabilityAccepted Boolean   @default(false)
+  agentId           Int?
+  agent             Agent?    @relation(fields: [agentId], references: [id])
+}
